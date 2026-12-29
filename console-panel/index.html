@@ -112,6 +112,11 @@
             document.head.append(styleSheetEl);
         }
 
+        function hideConsolePanel() {
+            consolePanelEl.style.display = "none";
+            consolePanel.hideConsolePanel();
+        }
+
         function runScheduledTask(messageObj) {
             switch (true) {
                 case (messageObj.type == "console-show"):
@@ -122,8 +127,7 @@
                     break;
 
                 case (messageObj.type == "console-hide"):
-                    consolePanelEl.style.display = "none";
-                    consolePanel.hideConsolePanel();
+                    hideConsolePanel();
                     break;
                 case (messageObj.type == "change-console-light-theme"):
                     generateConsoleStyleSheet(fiddleThemeLight);
@@ -165,7 +169,7 @@
             if (event.origin === location.origin && event.data.type === "change-console-light-theme") {
                 if (isWindowLoaded) {
                     //console.log("sub-console-panel-iframe: change-console-light-theme message event received!");
-                    runScheduledTask({type: "change-console-light-theme", theme: event.data.theme});
+                    runScheduledTask({ type: "change-console-light-theme", theme: event.data.theme });
                 }
                 else {
                     todoTasksSinceLoad.push({ type: "change-console-light-theme", theme: event.data.theme });
@@ -174,7 +178,7 @@
             else if (event.origin === location.origin && event.data.type === "change-console-dark-theme") {
                 if (isWindowLoaded) {
                     //console.log("sub-console-panel-iframe: change-console-dark-theme message event received!");
-                    runScheduledTask({type: "change-console-dark-theme", theme: event.data.theme});
+                    runScheduledTask({ type: "change-console-dark-theme", theme: event.data.theme });
                 }
                 else {
                     todoTasksSinceLoad.push({ type: "change-console-dark-theme", theme: event.data.theme });
@@ -183,7 +187,7 @@
             else if (event.origin === location.origin && event.data.type == "console-show") {
                 if (isWindowLoaded) {
                     //console.log("sub-console-panel-iframe: console-show message event received!");
-                    runScheduledTask({type: "console-show", theme: event.data.theme});
+                    runScheduledTask({ type: "console-show", theme: event.data.theme });
                 }
                 else {
                     todoTasksSinceLoad.push({ type: "console-show", theme: event.data.theme });
@@ -193,7 +197,7 @@
             else if (event.origin === location.origin && event.data.type == "console-hide") {
                 if (isWindowLoaded) {
                     //console.log("sub-console-panel-iframe: console-hide message event received!");
-                    runScheduledTask({type: "console-hide"});
+                    runScheduledTask({ type: "console-hide" });
 
                 }
                 else {
@@ -201,6 +205,13 @@
                 }
             }
         });
+
+        window.addEventListener("keyup", (event) => {
+            if (event.key.toUpperCase() == "ESCAPE") {
+                hideConsolePanel();
+                window.parent.postMessage({ type: "console-hide-escape-hey" }, location.origin);// notify parent iframe that console is hidden with escape key
+            }
+        })
     </script>
 
     <script src="./console-panel.js"></script>

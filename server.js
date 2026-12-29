@@ -756,6 +756,11 @@ if (window.self !== window.top) {
       else if(event.data.type === "sub-console-panel-iframe-loaded"){
         window.parent.postMessage({type: "sub-console-panel-iframe-loaded"}, fiddleOrigin);
       }
+      else if(event.data.type === "console-hide-escape-hey"){
+        window.parent.postMessage({ type: "console-hide-escape-hey" }, fiddleOrigin);
+        isConsoleOn = false;
+        consolePanelIframeEl.classList.add("hide");
+      }
     }
 
     else if(event.origin === fiddleOrigin){ //messages coming from top
